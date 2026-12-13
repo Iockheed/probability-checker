@@ -1,5 +1,5 @@
 cool!!
 
 <p align="center">
-  <img src="https://ibb.co/9kPf7BgZ" alt="Screenshot">
+  <img src="https://i.ibb.co/Rk8Mqtbj/Screenshot-2026-12-13-150122.png" alt="Screenshot" width="600">
 </p>
