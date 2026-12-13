@@ -67,7 +67,6 @@ def coinflips():
     print(f"After 4,000 steps: {below[3999]:.2%}")
 
 
-# The console examples above can also run independently with --console.
 PATH_COUNT = 1000
 STEP_COUNT = 4000
 SAMPLE_COUNT = 12
@@ -85,7 +84,6 @@ NUMBER_FONT = ("Consolas", 10)
 
 
 def simulate_walks(draws, probability):
-    """Turn uniform draws into +1 or -1 steps, then measure each point in time."""
     steps = snoopy.where(draws < probability, 1, -1)
     walks = steps.cumsum(axis=1)
     sample_paths = snoopy.pad(walks[:SAMPLE_COUNT], ((0, 0), (1, 0)))
@@ -105,7 +103,6 @@ def open_tk_window():
         if os.name != "nt" or "Can't find a usable" not in str(error):
             raise
 
-        # Use Windows extended paths if Tcl cannot resolve its usual library paths.
         tcl_root = Path(sys.base_prefix) / "tcl"
         tcl_library = tcl_root / f"tcl{tk.TclVersion}"
         tk_library = tcl_root / f"tk{tk.TkVersion}"
@@ -129,7 +126,7 @@ class DriftLab:
         self.simulation_job = None
         self.playback_job = None
 
-        root.title("Drift Lab")
+        root.title("Probability Check")
         root.configure(background=RULE, padx=1, pady=1)
         width = min(960, root.winfo_screenwidth() - 64)
         height = min(690, root.winfo_screenheight() - 80)
@@ -174,7 +171,7 @@ class DriftLab:
     def build_title_bar(self):
         bar = tk.Frame(self.root, bg=BACKGROUND, padx=12, pady=5)
         bar.pack(fill="x")
-        title = tk.Label(bar, text="Drift Lab", bg=BACKGROUND, fg=TEXT, font=("Segoe UI", 12, "bold"))
+        title = tk.Label(bar, text="Probability Checker", bg=BACKGROUND, fg=TEXT, font=("Segoe UI", 12, "bold"))
         title.pack(side="left")
         ttk.Button(bar, text="Close", command=self.root.destroy, style="Window.Lab.TButton").pack(side="right")
         ttk.Button(bar, text="Minimize", command=self.minimize, style="Window.Lab.TButton").pack(side="right", padx=5)
@@ -331,7 +328,6 @@ class DriftLab:
         self.chart_backgrounds.clear()
 
     def cache_chart_backgrounds(self, _event):
-        # Matplotlib draws the axes here. Playback only repaints the moving lines.
         self.chart_backgrounds = [
             self.canvas.copy_from_bbox(axis.bbox) for axis, _ in self.plot_artists
         ]
@@ -368,7 +364,7 @@ class DriftLab:
         self.paths, self.below, self.mean_change = simulate_walks(self.draws, probability)
         self.drift = 2 * probability - 1
         self.expected = self.steps * self.drift
-        # Keep the vertical scale steady as playback reveals the path.
+        
         bottom = min(self.paths.min(), self.expected.min())
         top = max(self.paths.max(), self.expected.max())
         margin = max((top - bottom) * 0.08, 2)
@@ -425,7 +421,6 @@ class DriftLab:
         self.advance_playback()
 
     def advance_playback(self):
-        # Tie progress to elapsed time so a slow frame doesn't stall the simulation.
         self.playback_job = None
         elapsed = monotonic() - self.playback_start
         step = min(round(elapsed * STEP_COUNT / PLAYBACK_SECONDS), STEP_COUNT)
@@ -451,7 +446,7 @@ def probability_explorer():
 if __name__ == "__main__":
     import argparse
 
-    parser = argparse.ArgumentParser(description="Drift Lab random walk simulator.")
+    parser = argparse.ArgumentParser(description="Probability random walk simulator.")
     parser.add_argument("--console", action="store_true", help="Print the original simulation results.")
     if parser.parse_args().console:
         expectedvalue()
