@@ -1,3 +1,2 @@
 cool!!
-
-https://cdn.discordapp.com/attachments/1579105594365972532/1581672389261918320/image.png?ex=6b1ff6b3&is=6b1ea533&hm=6d389aee6d13faa28758bdc6096a14da64b5d7ce82433a821b5590d5a76ce276&
+https://ibb.co/9kPf7BgZ
